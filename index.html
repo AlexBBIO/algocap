@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithmic Capital — Systematic and Quantitative Investment</title>
+  <meta name="description" content="Algorithmic Capital is a New York based private investment firm that uses statistics and machine learning to design and execute automated investment algorithms.">
+  <meta name="theme-color" content="#0a0d12">
+  <meta property="og:title" content="Algorithmic Capital">
+  <meta property="og:description" content="Systematic and quantitative investment.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://algocap.ai/">
+  <link rel="canonical" href="https://algocap.ai/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a class="brand" href="/" aria-label="Algorithmic Capital home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 L12 14 L18 20 L28 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="6" r="2.5" fill="currentColor"/></svg>
+        <span>Algorithmic Capital</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#approach">Approach</a>
+        <a href="#principles">Principles</a>
+        <a href="#contact" class="btn btn--ghost">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero__content">
+        <p class="eyebrow">New York, NY</p>
+        <h1>Systematic and<br>quantitative investment.</h1>
+        <p class="lede">We use statistics and machine learning to design and execute automated investment algorithms.</p>
+        <div class="hero__cta">
+          <a href="#approach" class="btn btn--primary">Our approach</a>
+          <a href="#contact" class="btn btn--ghost">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero__ticker" aria-hidden="true"><span class="mono" id="clock"></span></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>A private investment firm built on data.</h2>
+        </div>
+        <div class="prose">
+          <p>Algorithmic Capital is a New York based private investment firm. Every decision in our process is driven by research, measured against evidence, and carried out by software.</p>
+          <p>We treat investing as an engineering discipline: form hypotheses, test them rigorously, deploy what survives, and keep measuring.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="approach">
+      <div class="wrap">
+        <p class="eyebrow">Approach</p>
+        <h2>From hypothesis to execution.</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num mono">01</span>
+            <h3>Research</h3>
+            <p>Statistical study of market data to find patterns that hold up out of sample.</p>
+          </li>
+          <li class="step">
+            <span class="step__num mono">02</span>
+            <h3>Modeling</h3>
+            <p>Machine learning and classical statistics turn findings into testable signals.</p>
+          </li>
+          <li class="step">
+            <span class="step__num mono">03</span>
+            <h3>Execution</h3>
+            <p>Automated algorithms place and manage trades without discretionary override.</p>
+          </li>
+          <li class="step">
+            <span class="step__num mono">04</span>
+            <h3>Risk</h3>
+            <p>Continuous monitoring of exposure, sizing, and model behavior in live markets.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow">Principles</p>
+          <h2>How we work.</h2>
+        </div>
+        <dl class="principles">
+          <div><dt>Evidence over intuition</dt><dd>Ideas earn capital only after they survive testing.</dd></div>
+          <div><dt>Systematic by design</dt><dd>Rules are written down, automated, and applied consistently.</dd></div>
+          <div><dt>Risk first</dt><dd>Position sizing and drawdown control are part of every model, not an afterthought.</dd></div>
+          <div><dt>Always measuring</dt><dd>Live results are compared against expectations, and models are retired when they stop working.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="contact">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Get in touch.</h2>
+          <p class="muted">This form is for general inquiries only and does not constitute a solicitation or an offer to invest.</p>
+          <p class="muted">New York, NY</p>
+        </div>
+        <!-- TODO: set the form action to a real endpoint (e.g. Formspree, Netlify Forms, or a serverless function). -->
+        <form class="form" action="#" method="POST" data-endpoint="">
+          <label>Name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>How do you know the General Partner?<input name="referral" type="text" required></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn--primary">Send message</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="brand" href="#top">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 L12 14 L18 20 L28 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="6" r="2.5" fill="currentColor"/></svg>
+          <span>Algorithmic Capital</span>
+        </a>
+        <p class="muted">New York, NY</p>
+      </div>
+      <div class="disclaimer">
+        <p>Algorithmic Capital LLC is not registered as an investment adviser and relies on exemptions available under U.S. law. This website is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any security in any jurisdiction where such offer or solicitation would be unlawful.</p>
+        <p>Nothing contained herein constitutes investment, legal, tax or other advice, nor should it be relied upon in making an investment or other decision. Past performance is not necessarily indicative of future results. All investments involve risk, including the possible loss of principal. Forward-looking statements are subject to uncertainties, and actual results may differ materially.</p>
+        <p>The distribution of this information may be restricted by law in certain jurisdictions. Persons who access it are responsible for informing themselves about and observing any such restrictions.</p>
+      </div>
+      <p class="muted small">© <span id="year">2026</span> Algorithmic Capital LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
