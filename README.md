@@ -1,6 +1,6 @@
 # algocap.ai
 
-Website for Algorithmic Capital. Plain static HTML/CSS/JS, no build step.
+Website for Algorithmic Capital LLC. Deliberately minimal: a one-line description, location, a contact form, and the legal disclaimer. Plain static HTML/CSS, no build step.
 
 ## Run locally
 
@@ -8,17 +8,8 @@ Website for Algorithmic Capital. Plain static HTML/CSS/JS, no build step.
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000.
-
-## Structure
-
-- `index.html` – the single page (hero, about, approach, principles, contact, disclaimer)
-- `assets/css/style.css` – styles
-- `assets/js/main.js` – hero animation, scroll effects, contact form
-- `contact/` – redirect so the old `/contact` URL keeps working
-
 ## Before launch
 
-- Set `data-endpoint` on the contact form in `index.html` (e.g. a Formspree URL).
-- Have counsel review the copy and footer disclaimer.
-- Deploy to any static host (GitHub Pages, Cloudflare Pages, Netlify) and point `algocap.ai` DNS at it.
+- Set `data-endpoint` on the form in `contact/index.html` (e.g. a Formspree URL).
+- Have counsel review the copy and disclaimer.
+- Deploy to any static host and point `algocap.ai` DNS at it.

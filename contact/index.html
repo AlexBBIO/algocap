@@ -1,4 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Contact — Algorithmic Capital</title>
-<meta http-equiv="refresh" content="0; url=/#contact"><link rel="canonical" href="https://algocap.ai/#contact"></head>
-<body><a href="/#contact">Contact Algorithmic Capital</a></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Algorithmic Capital</title>
+  <meta name="robots" content="noarchive">
+  <link rel="canonical" href="https://algocap.ai/contact/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">Algorithmic Capital</a>
+    <nav><a href="/contact/" aria-current="page">Contact</a></nav>
+  </header>
+
+  <main class="main">
+    <p class="note">For general inquiries only. This form does not constitute a solicitation or an offer to invest. Please indicate how you know the General Partner.</p>
+    <!-- TODO: set data-endpoint to a real form endpoint (e.g. Formspree). -->
+    <form class="form" method="POST" data-endpoint="">
+      <label>Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>How do you know the General Partner?<input name="referral" type="text" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Submit</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span class="year">2026</span> Algorithmic Capital LLC. All rights reserved.</p>
+    <p>The materials on this website are for informational purposes only and do not constitute an offer to sell or a solicitation of an offer to buy any security. Algorithmic Capital LLC is not registered as an investment adviser and relies on exemptions available under U.S. law. Nothing contained herein constitutes investment, legal, tax or other advice.</p>
+    <p>PAST PERFORMANCE IS NOT NECESSARILY INDICATIVE OF FUTURE RESULTS.</p>
+  </footer>
+  <script>
+    document.querySelector(".year").textContent = new Date().getFullYear();
+    const form = document.querySelector(".form");
+    const status = form.querySelector(".status");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.dataset.endpoint) { status.textContent = "This form is not yet active."; return; }
+      status.textContent = "Sending…";
+      try {
+        const res = await fetch(form.dataset.endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(res.statusText);
+        form.reset();
+        status.textContent = "Thank you.";
+      } catch {
+        status.textContent = "Submission failed. Please try again later.";
+      }
+    });
+  </script>
+</body>
+</html>
