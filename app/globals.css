@@ -1,0 +1,281 @@
+:root {
+  --bg: #06080c;
+  --fg: #f2f4f8;
+  --soft: #9aa3b2;
+  --muted: #808a9a;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #6aa5e8;
+  --brand: #26598e;
+  --gutter: clamp(20px, 5vw, 72px);
+  --sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Soft brand-blue glow behind the path field. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 55% at 85% 62%, rgba(38, 89, 142, 0.34), transparent 70%),
+    radial-gradient(40% 40% at 8% 0%, rgba(38, 89, 142, 0.14), transparent 70%);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  --field-mid: 0.58;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 36%,
+    #000 78%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 36%,
+    #000 78%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px var(--gutter);
+}
+
+.brand {
+  display: block;
+  flex: none;
+}
+
+.brand img {
+  display: block;
+  width: auto;
+  height: 32px;
+}
+
+.hero-body {
+  align-self: center;
+  padding: 56px var(--gutter);
+}
+
+.statement {
+  margin: 0;
+  max-width: min(19em, 62vw);
+  font-size: clamp(1.7rem, 1rem + 2.7vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.032em;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+.statement strong {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 var(--gutter);
+  padding: 22px 0 30px;
+  border-top: 1px solid var(--line);
+}
+
+.facts dd {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 26px var(--gutter) 44px;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.footer p {
+  max-width: 96ch;
+  margin: 0 0 10px;
+}
+
+.footer p:last-child {
+  margin-bottom: 0;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 404 ---------- */
+
+.notfound {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--gutter);
+}
+
+.notfound h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 1rem + 2.7vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+}
+
+.notfound a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* ---------- Stacked layout ---------- */
+
+@media (max-width: 960px) {
+  /* The paths get their own row between the statement and the facts. */
+  .hero {
+    grid-template-rows: auto auto minmax(190px, 1fr) auto;
+  }
+
+  .header {
+    grid-row: 1;
+  }
+
+  .hero-body {
+    grid-row: 2;
+    padding-top: 8vh;
+    padding-bottom: 8px;
+  }
+
+  .statement {
+    max-width: 21em;
+  }
+
+  .field {
+    --field-mid: 0.5;
+    position: relative;
+    inset: auto;
+    grid-row: 3;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 35%,
+      #000 65%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 35%,
+      #000 65%,
+      transparent 100%
+    );
+  }
+
+  .facts {
+    grid-row: 4;
+  }
+
+  .hero::before {
+    background: radial-gradient(
+      90% 34% at 60% 68%,
+      rgba(38, 89, 142, 0.34),
+      transparent 70%
+    );
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .brand img {
+    height: 26px;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 20px;
+  }
+
+  .facts dd {
+    margin-top: 4px;
+  }
+}
