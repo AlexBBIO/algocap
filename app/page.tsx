@@ -15,7 +15,7 @@ export default function Home() {
           <a className="brand" href="/" aria-label="Algorithmic Capital">
             <Image src={logo} alt="Algorithmic Capital" priority />
           </a>
-          <p className="label">Newport Beach, CA</p>
+          <p className="label">Las Vegas, NV</p>
         </header>
 
         <div className="hero-body">
@@ -34,7 +34,7 @@ export default function Home() {
           </div>
           <div>
             <dt className="label">Location</dt>
-            <dd>Newport Beach, California</dd>
+            <dd>Las Vegas, Nevada</dd>
           </div>
           <div>
             <dt className="label">Methods</dt>
