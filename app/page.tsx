@@ -21,8 +21,8 @@ export default function Home() {
           <h1 className="statement">
             <strong>Algorithmic Capital</strong> is a private investment firm
             that employs{" "}
-            <strong>statistical and machine learning methods</strong> alongside
-            discretionary trading.
+            <strong>statistical and machine learning methods</strong> alongside{" "}
+            <strong>discretionary trading.</strong>
           </h1>
         </div>
 
