@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://algocap.ai"),
   title: "Algorithmic Capital",
   description:
-    "Algorithmic Capital LLC is a private investment firm in Las Vegas, Nevada.",
+    "Algorithmic Capital LLC is a private investment firm in Las Vegas, Nevada and Newport Beach, California.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, noarchive: true },
   openGraph: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: "Algorithmic Capital",
     title: "Algorithmic Capital",
     description:
-      "Algorithmic Capital LLC is a private investment firm in Las Vegas, Nevada.",
+      "Algorithmic Capital LLC is a private investment firm in Las Vegas, Nevada and Newport Beach, California.",
   },
   twitter: { card: "summary_large_image" },
 };
