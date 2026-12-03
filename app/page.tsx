@@ -21,8 +21,8 @@ export default function Home() {
           <h1 className="statement">
             <strong>Algorithmic Capital</strong> is a private investment firm
             that employs{" "}
-            <strong>statistical and machine learning methods</strong> in the
-            design and execution of its investment programs.
+            <strong>statistical and machine learning methods</strong> alongside
+            discretionary trading.
           </h1>
         </div>
 
@@ -38,10 +38,6 @@ export default function Home() {
               <br />
               Newport Beach, California
             </dd>
-          </div>
-          <div>
-            <dt className="label">Methods</dt>
-            <dd>Statistical and machine learning</dd>
           </div>
         </dl>
       </main>
