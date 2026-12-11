@@ -5,11 +5,20 @@ import { useEffect, useRef } from "react";
 /**
  * Decorative hero background: a bundle of simulated mean-reverting paths
  * drifting slowly right-to-left. Purely illustrative — no real data.
+ * Seeded from the clock, so every visit draws a different bundle.
  */
 
 const STEP = 7; // px between samples
 const SPEED = 13; // px per second
 const COUNT = 36;
+
+// The highlighted path is steadier than the rest and is drawn with a gentle
+// upward tilt, so it rarely slopes down on screen. LEAD_RISE is its average
+// rise across the visible span, in the same units as the paths themselves.
+const LEAD_RISE = 0.25;
+const LEAD_BETA = 0.4;
+const LEAD_THETA = 0.06;
+const LEAD_SIGMA = 0.002;
 
 type Path = {
   mu: number; // long-run level, in units of half the canvas height
@@ -44,7 +53,7 @@ export default function PathField() {
     if (!canvas || !ctx) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const rand = mulberry32(20261);
+    const rand = mulberry32(Date.now());
     const gauss = () => {
       const u = Math.max(rand(), 1e-9);
       return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
@@ -54,6 +63,7 @@ export default function PathField() {
     let height = 0;
     let samples = 0;
     let midRatio = 0.5;
+    let fromRatio = 0; // where the visible (unmasked) span starts, 0..1
     let paths: Path[] = [];
     let factor = 0;
     let factorV = 0;
@@ -83,18 +93,20 @@ export default function PathField() {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      midRatio = parseFloat(getComputedStyle(canvas).getPropertyValue("--field-mid")) || 0.5;
+      const style = getComputedStyle(canvas);
+      midRatio = parseFloat(style.getPropertyValue("--field-mid")) || 0.5;
+      fromRatio = parseFloat(style.getPropertyValue("--field-from")) || 0;
 
       samples = Math.ceil(width / STEP) + 4;
       paths = Array.from({ length: COUNT }, (_, i) => {
         const lead = i === COUNT - 1;
         return {
           mu: lead ? 0.02 : gauss() * 0.24,
-          beta: 0.7 + rand() * 0.8,
+          beta: lead ? LEAD_BETA : 0.7 + rand() * 0.8,
           x: 0,
           v: 0,
-          theta: 0.01 + rand() * 0.02,
-          sigma: 0.0016 + rand() * 0.0022,
+          theta: lead ? LEAD_THETA : 0.01 + rand() * 0.02,
+          sigma: lead ? LEAD_SIGMA : 0.0016 + rand() * 0.0022,
           alpha: lead ? 0.95 : 0.1 + rand() * 0.26,
           width: lead ? 1.6 : 1,
           lead,
@@ -110,6 +122,8 @@ export default function PathField() {
       const mid = height * midRatio;
       const scale = Math.min(height * 0.42, 380);
       const shift = (1 + frac) * STEP;
+      const spanStart = width * fromRatio;
+      const span = Math.max(1, width - spanStart);
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
 
@@ -117,7 +131,9 @@ export default function PathField() {
         ctx.beginPath();
         for (let i = 0; i < samples; i++) {
           const px = i * STEP - shift;
-          const py = mid - p.buf[i] * scale;
+          // The tilt pivots on the middle of the visible span.
+          const tilt = p.lead ? LEAD_RISE * ((px - spanStart) / span - 0.5) : 0;
+          const py = mid - (p.buf[i] + tilt) * scale;
           if (i === 0) ctx.moveTo(px, py);
           else ctx.lineTo(px, py);
         }
